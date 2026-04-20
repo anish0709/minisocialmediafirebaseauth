@@ -8,11 +8,19 @@ import ProtectedRoute from './ProtectedRoute.jsx';
 let routesarray = (setShowNavbar) => [
     {
         path: "/Signup",
-        element: <Signup setShowNavbar = {setShowNavbar}/>
+        element: (
+            <ProtectedRoute>
+                <Signup setShowNavbar={setShowNavbar}/>
+            </ProtectedRoute>
+            )
     },
     {
         path: "/",
-        element: <Login setShowNavbar = {setShowNavbar}/>
+        element: (
+            <ProtectedRoute>
+                <Login setShowNavbar={setShowNavbar}/>
+            </ProtectedRoute>
+            )
     },
     {
         path: "/Home",

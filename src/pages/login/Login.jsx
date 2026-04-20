@@ -15,16 +15,11 @@ const Login = ({ setShowNavbar }) => {
 
     const handleclick = async () => {
         try {
-            const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
-            const user = userCredential.user;
-            localStorage.setItem(
-                'USERDATA',
-                JSON.stringify({
-                    uid: user.uid,
-                    email: user.email,
-                    name: user.displayName || ''
-                })
-            );
+            await signInWithEmailAndPassword(auth, data.email, data.password);
+
+            // ❌ removed localStorage
+            // Firebase already manages session
+
             navigate('/Home');
         } catch (error) {
             alert(error.message || 'Invalid email or password');

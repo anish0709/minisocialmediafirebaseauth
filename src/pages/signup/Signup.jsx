@@ -22,14 +22,8 @@ const Signup = ({ setShowNavbar }) => {
                 await updateProfile(user, { displayName: data.name });
             }
 
-            localStorage.setItem(
-                'USERDATA',
-                JSON.stringify({
-                    uid: user.uid,
-                    email: user.email,
-                    name: data.name || ''
-                })
-            );
+            // removed localStorage
+
             navigate('/Home');
         } catch (error) {
             alert(error.message || 'Email already exists');

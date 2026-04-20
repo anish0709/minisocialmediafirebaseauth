@@ -11,20 +11,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
-
-      if (user) {
-        localStorage.setItem(
-          "USERDATA",
-          JSON.stringify({
-            uid: user.uid,
-            email: user.email,
-            name: user.displayName || "",
-          })
-        );
-      } else {
-        localStorage.removeItem("USERDATA");
-      }
-
       setLoading(false);
     });
 
@@ -33,7 +19,11 @@ export const AuthProvider = ({ children }) => {
 
   const value = { currentUser };
 
-  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => useContext(AuthContext);
